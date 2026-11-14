@@ -9,7 +9,7 @@
 | Full Name | Student ID | GitHub Username | Assigned Role | Primary Repository Ownership |
 | :--- | :--- | :--- | :--- | :--- |
 | [Member 1 / Leader] | [Student ID] | `[github-username]` | **Project Leader** | `README.md`, `tests/`, `docs/`, Project Board |
-| [Member 2] | [Student ID] | `[github-username]` | **Domain Specialist** | `data/`, prompt templates, dataset validation |
+| [DARMAN HASSIM BIN MASTAL] | [2024223424] | `[Darman-Hassim]` | **Domain Specialist** | `data/`, prompt templates, dataset validation |
 | [Member 3] | [Student ID] | `[github-username]` | **Backend Developer** | `src/` (LLM integration, retrieval logic, prompts) |
 | [Member 4] | [Student ID] | `[github-username]` | **Frontend Developer** | `app/` (User interface, chat components, state) |
 
