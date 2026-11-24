@@ -8,10 +8,9 @@
 
 | Full Name | Student ID | GitHub Username | Assigned Role | Primary Repository Ownership |
 | :--- | :--- | :--- | :--- | :--- |
-| [Member 1 / Leader] | [Student ID] | `[github-username]` | **Project Leader** | `README.md`, `tests/`, `docs/`, Project Board |
-| [DARMAN HASSIM BIN MASTAL] | [2024223424] | `[Darman-Hassim]` | **Domain Specialist** | `data/`, prompt templates, dataset validation |
-| [Member 3] | [Student ID] | `[github-username]` | **Backend Developer** | `src/` (LLM integration, retrieval logic, prompts) |
-| [Member 4] | [Student ID] | `[github-username]` | **Frontend Developer** | `app/` (User interface, chat components, state) |
+| Muhammad Hafiz Haikal Bin Syariful Azri | 2024242938 | `hafizhaikal123` | **Project Leader** | `README.md`, `tests/`, `docs/`, Project Board |
+| Darman Hassim Bin Mastal | 2024223424 | `Darman-Hassim` | **Backend Developer** | `src/` (LLM integration, retrieval logic, prompts) |
+| Muhammad Faiz Ikmal Bin Omar | 2024806812 | `fzikml` | **Frontend Developer** | `app/` (User interface, chat components, state) |
 
 ---
 
