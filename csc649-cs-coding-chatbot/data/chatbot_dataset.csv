@@ -1,0 +1,272 @@
+﻿question,answer
+What is the difference between a list and a tuple in Python? Can you show an example?,"A list is mutable so you can change its items after creating it, while a tuple is immutable and cannot be modified.
+
+Example:
+# list can be updated
+scores = [85, 90, 78]
+scores.append(95)
+
+# tuple stays fixed
+point = (10, 20)
+
+Use a list when your data needs to grow or change, and use a tuple for fixed records or dictionary keys."
+How do I use list comprehension in Python to filter even numbers from a list?,"List comprehension lets you filter and transform a list in one line using [expression for item in iterable if condition].
+
+Example:
+nums = [1, 2, 3, 4, 5, 6]
+evens = [n for n in nums if n % 2 == 0]
+print(evens)  # [2, 4, 6]
+
+This replaces a multi-line for loop and append call while staying easy to read."
+"Why am I getting a KeyError in Python when accessing a dictionary, and how do I fix it?","A KeyError happens when you look up a key that does not exist in the dictionary using square brackets like student['gpa'].
+
+Use .get() with a default fallback instead:
+student = {'name': 'Ali', 'major': 'CS'}
+gpa = student.get('gpa', 0.0)
+print(gpa)  # 0.0
+
+You can also check membership first with 'if ""gpa"" in student:' before accessing it."
+What is the difference between == and is in Python?,"The == operator checks if two objects have the same value, while 'is' checks if both variables point to the exact same object in memory.
+
+Example:
+a = [1, 2, 3]
+b = [1, 2, 3]
+print(a == b)  # True (same values)
+print(a is b)  # False (different objects)
+
+Use == for value comparison and reserve 'is' for checking None, such as 'if result is None:'."
+How do I read a CSV file in Python without loading the whole file into memory at once?,"Use Python's built-in csv module inside a with block and iterate row by row, which streams one line at a time.
+
+Example:
+import csv
+
+with open('data.csv', mode='r', encoding='utf-8') as f:
+    reader = csv.DictReader(f)
+    for row in reader:
+        print(row['question'], row['answer'])
+
+This keeps memory usage low even for very large datasets."
+How does a generator with yield work in Python?,"A generator function uses yield instead of return to produce values one at a time on demand instead of building a full list in memory.
+
+Example:
+def countdown(n):
+    while n > 0:
+        yield n
+        n -= 1
+
+for num in countdown(3):
+    print(num)  # 3, 2, 1
+
+Generators are useful when processing large files or infinite sequences."
+Why does my Java String comparison with == return false even when the text is the same?,"In Java, == compares object memory references instead of the actual characters inside the String.
+
+Always use .equals() for String content comparison:
+String a = new String(""hello"");
+String b = new String(""hello"");
+System.out.println(a == b);       // false
+System.out.println(a.equals(b));  // true
+
+For case-insensitive comparison, use a.equalsIgnoreCase(b)."
+How do I avoid a NullPointerException in Java?,"A NullPointerException happens when you call a method or access a field on a null reference.
+
+Check for null first or call equals on a known constant:
+// safer way to compare strings
+if (""admin"".equals(userRole)) {
+    grantAccess();
+}
+
+You can also initialize lists to empty collections instead of null and return Optional<T> when a value might be missing."
+What is the difference between an array and an ArrayList in Java?,"A standard array has a fixed length and supports primitive types directly, whereas an ArrayList grows dynamically and provides helper methods like add(), remove() and contains().
+
+Example:
+int[] fixedArr = new int[3];
+ArrayList<Integer> dynamicList = new ArrayList<>();
+dynamicList.add(10);
+dynamicList.add(20);
+
+Note that ArrayList only stores objects, so primitives must use wrapper classes like Integer."
+What is the difference between method overloading and method overriding in Java?,"Method overloading means defining multiple methods with the same name but different parameter lists inside the same class. Method overriding means a subclass replaces an inherited method from its parent class using the exact same signature.
+
+Example:
+// overloading
+int add(int a, int b) { return a + b; }
+double add(double a, double b) { return a + b; }
+
+// overriding in subclass
+@Override
+public String toString() { return ""Student""; }"
+When should I use an abstract class versus an interface in Java?,"Use an abstract class when closely related classes share common fields, constructors or partially implemented methods. Use an interface to define a shared capability or contract that unrelated classes can implement.
+
+Example:
+interface Printable { void print(); }
+abstract class Shape {
+    String color;
+    abstract double area();
+}
+
+Remember that a Java class can extend only one abstract class but can implement multiple interfaces."
+Can you show me how to implement binary search in Python?,"Binary search finds a target in a sorted list by repeatedly cutting the search range in half, running in O(log n) time.
+
+Example:
+def binary_search(arr, target):
+    left, right = 0, len(arr) - 1
+    while left <= right:
+        mid = (left + right) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    return -1
+
+Make sure the input list is sorted before calling binary_search."
+"What is the difference between a stack and a queue, and how do I implement them in Python?","A stack follows Last In First Out (LIFO), while a queue follows First In First Out (FIFO).
+
+Example in Python:
+from collections import deque
+
+# stack using list
+stack = []
+stack.append(1)
+top = stack.pop()
+
+# queue using deque for O(1) popleft
+queue = deque()
+queue.append(1)
+front = queue.popleft()
+
+Use deque instead of list.pop(0) for queues so removal stays O(1)."
+How do I write Breadth-First Search (BFS) for a graph in Python?,"BFS explores a graph level by level using a queue and a visited set, which finds the shortest path in an unweighted graph.
+
+Example:
+from collections import deque
+
+def bfs(graph, start):
+    visited = {start}
+    queue = deque([start])
+    while queue:
+        node = queue.popleft()
+        print(node)
+        for neighbor in graph[node]:
+            if neighbor not in visited:
+                visited.add(neighbor)
+                queue.append(neighbor)"
+What is the difference between BFS and DFS in graph algorithms?,"Breadth-First Search (BFS) uses a queue to visit all neighbors at the current depth before moving deeper, making it ideal for shortest path problems in unweighted graphs. Depth-First Search (DFS) uses recursion or a stack to go as deep as possible along one branch before backtracking, which is useful for cycle detection, topological sorting and maze traversal. Both run in O(V + E) time."
+How does memoization speed up recursive Fibonacci in Python?,"Plain recursive Fibonacci recalculates the same values repeatedly in O(2^n) time. Memoization caches solved subproblems so each value is computed only once, reducing time complexity to O(n).
+
+Example:
+def fib(n, memo={}):
+    if n <= 1:
+        return n
+    if n not in memo:
+        memo[n] = fib(n - 1, memo) + fib(n - 2, memo)
+    return memo[n]
+
+You can also use Python's @functools.lru_cache decorator for cleaner caching."
+How do hash tables handle collisions and what is their time complexity?,"A collision happens when two keys hash to the same bucket index. Hash tables handle collisions using either separate chaining (storing a linked list or bucket array at each slot) or open addressing (probing for the next free slot in the array). With a good hash function and a low load factor, average time complexity is O(1) for insert, lookup and delete, while worst-case is O(n)."
+Can you explain pointers in C with a simple code example?,"A pointer is a variable that stores the memory address of another variable. Use & to get an address and * to access the value at that address.
+
+Example:
+int x = 10;
+int *ptr = &x;  // store address of x
+*ptr = 25;      // updates x to 25
+printf(""%d\n"", x);  // prints 25
+
+Always initialize pointers (or set them to NULL) before dereferencing them."
+What causes a segmentation fault in C/C++ and how do I debug it?,"A segmentation fault happens when your program tries to access memory it is not allowed to use. Common causes are dereferencing a NULL or uninitialized pointer, going out of array bounds or overflowing the call stack with infinite recursion.
+
+To debug it, compile with -g and inspect the crash in gdb:
+gcc -g main.c -o app
+gdb ./app
+(gdb) run
+(gdb) backtrace
+
+The backtrace command shows the exact function and line number where the crash occurred."
+How do I allocate and free dynamic memory safely in C?,"Use malloc() to allocate memory on the heap, check that it did not return NULL and call free() once you are done to avoid memory leaks.
+
+Example:
+int *arr = (int *)malloc(5 * sizeof(int));
+if (arr == NULL) {
+    return 1; // handle allocation failure
+}
+arr[0] = 42;
+free(arr);
+arr = NULL; // avoid dangling pointer"
+What is the difference between pass by value and pass by reference in C++?,"Pass by value copies the argument so changes inside the function do not affect the original variable. Pass by reference uses & to work directly on the original variable without copying.
+
+Example:
+void swapNums(int &a, int &b) {
+    int temp = a;
+    a = b;
+    b = temp;
+}
+
+For large objects like std::vector or std::string that you do not modify, pass by const reference (const std::string &s)."
+What is the difference between INNER JOIN and LEFT JOIN in SQL?,"INNER JOIN returns only rows that have matching keys in both tables. LEFT JOIN returns all rows from the left table plus matching rows from the right table, filling unmatched right columns with NULL.
+
+Example:
+SELECT s.name, e.course_id
+FROM students s
+LEFT JOIN enrollments e ON s.id = e.student_id;
+
+This query keeps every student even if they have not enrolled in a course yet."
+When should I use WHERE versus HAVING in SQL?,"Use WHERE to filter individual rows before grouping, and use HAVING to filter grouped results after GROUP BY.
+
+Example:
+SELECT department, COUNT(*) AS total
+FROM students
+WHERE status = 'active'
+GROUP BY department
+HAVING COUNT(*) >= 10;
+
+Aggregate functions like COUNT() or AVG() cannot be placed in a WHERE clause."
+How do I prevent SQL injection when running database queries in Python?,"Never build SQL strings with f-strings or string concatenation from user input. Always use parameterized queries so the database treats user input strictly as data.
+
+Safe example:
+cursor.execute(
+    ""SELECT id, name FROM users WHERE email = %s"",
+    (user_email,)
+)
+
+The driver handles escaping safely, blocking injected SQL syntax."
+"What is the difference between PRIMARY KEY, FOREIGN KEY and UNIQUE in SQL?","A PRIMARY KEY uniquely identifies each row, cannot be NULL and a table can have only one. A UNIQUE constraint also prevents duplicate values in a column (such as email), and a table can have multiple UNIQUE columns. A FOREIGN KEY links a column in one table to the primary key of another table to enforce referential integrity between related records."
+How do I create a simple REST API endpoint in Python Flask that returns JSON?,"Define a route with @app.route and return a JSON payload using jsonify along with an HTTP status code.
+
+Example:
+from flask import Flask, jsonify
+
+app = Flask(__name__)
+
+@app.route('/api/status', methods=['GET'])
+def status():
+    return jsonify({'status': 'online', 'version': 1}), 200
+
+Run the app locally with app.run(debug=True) during development."
+What is the difference between GET and POST requests in a REST API?,"GET retrieves data from the server and sends parameters in the URL query string, making it safe to repeat and cache. POST sends data in the request body to create a new resource or submit sensitive payloads like login credentials.
+
+Rule of thumb: keep GET endpoints read-only without side effects, and use POST when creating records or triggering server-side changes."
+How do I fetch JSON data from an API using async and await in JavaScript?,"Mark your function with async, await the fetch() call and its .json() conversion and wrap it in try/catch to handle errors.
+
+Example:
+async function getUser(id) {
+  try {
+    const res = await fetch(`/api/users/${id}`);
+    if (!res.ok) throw new Error('Request failed');
+    return await res.json();
+  } catch (err) {
+    console.error(err);
+  }
+}"
+How do I resolve a Git merge conflict?,"When Git pauses a merge due to a conflict, follow these steps:
+1. Run 'git status' to list conflicted files.
+2. Open each file and find the markers <<<<<<< HEAD, ======= and >>>>>>> branch.
+3. Keep the code you want (or combine both versions) and delete all conflict markers.
+4. Test your code, then run 'git add <file>' and 'git commit' to complete the merge."
+What is the difference between git merge and git rebase?,"git merge combines two branches by adding a new merge commit that keeps the exact branching history intact. git rebase replays your feature branch commits on top of the latest target branch to produce a linear commit history.
+
+Example:
+git checkout feature-branch
+git rebase main
+
+Avoid rebasing commits that have already been pushed to a shared branch, as rewriting shared history causes conflicts for teammates."
