@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS ChatBot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <h1>Computer Science chatbot </h1>
+        <p class="subtitle">Academic &amp; Technical Coding Chatbot for CS Undergraduates</p>
+      </div>
+      <div class="status-group">
+        <span class="badge badge-model">{{ model_name }}</span>
+      </div>
+    </header>
+
+    <!-- <section class="prompt-chips" aria-label="Sample questions">
+      <button type="button" class="chip" data-q="What is the difference between a list and a tuple in Python?">Python list vs tuple</button>
+      <button type="button" class="chip" data-q="Can you show me how to implement binary search in Python?">Binary search in Python</button>
+      <button type="button" class="chip" data-q="Why does my Java String comparison with == return false?">Java String == vs equals</button>
+      <button type="button" class="chip" data-q="What is the difference between INNER JOIN and LEFT JOIN in SQL?">SQL JOINs</button>
+      <button type="button" class="chip" data-q="How do I resolve a Git merge conflict?">Git merge conflict</button>
+    </section> -->
+
+    <main id="chat-log" class="chat-log">
+      <div class="msg msg-bot">
+        <div class="msg-bubble">
+          Hi! Ask me anything about Python, Java, C/C++, Data Structures and Algorithms, SQL, REST APIs or Git.
+        </div>
+      </div>
+    </main>
+
+    <form id="chat-form" class="chat-input-bar">
+      <textarea id="question-input" rows="2" placeholder="Ask a coding question... (Enter to send, Shift+Enter for new line)" required></textarea>
+      <button id="send-btn" type="submit">Send</button>
+    </form>
+  </div>
+
+  <script src="{{ url_for('static', filename='chat.js') }}"></script>
+</body>
+</html>
