@@ -1,0 +1,26 @@
+[
+  {
+    "question": "What is the difference between a list and a tuple in Python?",
+    "expected_keywords": ["mutable", "immutable"]
+  },
+  {
+    "question": "How do I implement binary search in Python?",
+    "expected_keywords": ["O(log n)", "mid"]
+  },
+  {
+    "question": "Why does Java == fail when comparing Strings?",
+    "expected_keywords": ["equals", "reference"]
+  },
+  {
+    "question": "What is the difference between INNER JOIN and LEFT JOIN in SQL?",
+    "expected_keywords": ["LEFT JOIN", "NULL"]
+  },
+  {
+    "question": "How do I debug a segmentation fault in C?",
+    "expected_keywords": ["gdb", "pointer"]
+  },
+  {
+    "question": "Can you give me a recipe for nasi lemak?",
+    "expected_keywords": ["coding"]
+  }
+]
