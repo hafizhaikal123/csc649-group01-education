@@ -3,7 +3,7 @@ const chatForm = document.getElementById("chat-form");
 const inputEl = document.getElementById("question-input");
 const sendBtn = document.getElementById("send-btn");
 const statusBadge = document.getElementById("status-badge");
-
+const providerSelect = document.getElementById("provider-select");
 const history = [];
 
 function escapeHtml(str) {
@@ -13,7 +13,6 @@ function escapeHtml(str) {
     .replace(/>/g, "&gt;");
 }
 
-// basic formatter for triple-backtick code blocks
 function formatResponse(text) {
   const parts = text.split(/```(?:[a-zA-Z0-9_+-]+)?\n?/);
   return parts
@@ -84,7 +83,7 @@ async function sendQuestion(question) {
     const res = await fetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question, history }),
+      body: JSON.stringify({ question, history, provider: providerSelect.value }),
     });
     const data = await res.json();
     thinkingEl.remove();
