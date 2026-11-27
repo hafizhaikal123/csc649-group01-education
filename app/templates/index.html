@@ -15,16 +15,13 @@
       </div>
       <div class="status-group">
         <span class="badge badge-model">{{ model_name }}</span>
+        <select id="provider-select" class="badge badge-model">
+          <option value="auto">Auto (Gemini -> Ollama)</option>
+          <option value="gemini">Gemini API</option>
+          <option value="ollama">Ollama (Local Qwen)</option>
+        </select>
       </div>
     </header>
-
-    <!-- <section class="prompt-chips" aria-label="Sample questions">
-      <button type="button" class="chip" data-q="What is the difference between a list and a tuple in Python?">Python list vs tuple</button>
-      <button type="button" class="chip" data-q="Can you show me how to implement binary search in Python?">Binary search in Python</button>
-      <button type="button" class="chip" data-q="Why does my Java String comparison with == return false?">Java String == vs equals</button>
-      <button type="button" class="chip" data-q="What is the difference between INNER JOIN and LEFT JOIN in SQL?">SQL JOINs</button>
-      <button type="button" class="chip" data-q="How do I resolve a Git merge conflict?">Git merge conflict</button>
-    </section> -->
 
     <main id="chat-log" class="chat-log">
       <div class="msg msg-bot">
