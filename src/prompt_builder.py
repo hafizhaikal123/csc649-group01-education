@@ -10,9 +10,20 @@ SYSTEM_PROMPT = (
 
 
 def build_messages(user_query: str, retrieved_items: list[dict], history: list[dict] | None = None) -> list[dict]:
-    messages = [{"role": "system", "content": SYSTEM_PROMPT}]
+    def build_messages(
+    user_query: str,
+    retrieved_items: list[dict],
+    history: list[dict] | None = None,
+    total_pairs: int = 30,
+    ) -> list[dict]:
+    system_text = (
+        SYSTEM_PROMPT
+        + f" You are connected to a custom course dataset of {total_pairs} coding Q&A pairs "
+        + "covering Python, Java and OOP, Data Structures and Algorithms, C/C++, SQL and Databases, "
+        + "Web APIs and Git. When a student asks a coding question, matching pairs are retrieved automatically."
+    )
+    messages = [{"role": "system", "content": system_text}]
 
-    # keep last few turns so follow-up questions work without blowing up context
     if history:
         for turn in history[-6:]:
             role = turn.get("role")
