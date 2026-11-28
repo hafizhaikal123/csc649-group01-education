@@ -4,7 +4,6 @@ import re
 from collections import Counter
 from pathlib import Path
 
-# basic english stopwords so retrieval focuses on coding terms
 STOPWORDS = {
     "a", "an", "and", "are", "as", "at", "be", "by", "can", "do", "does",
     "for", "from", "how", "i", "if", "in", "is", "it", "me", "my", "of",
@@ -14,7 +13,6 @@ STOPWORDS = {
 
 
 def tokenize(text: str) -> list[str]:
-    # keep symbols like c++ or == intact where helpful, split on punctuation/spaces
     cleaned = text.lower()
     tokens = re.findall(r"[a-z0-9_+#.=]+", cleaned)
     return [t for t in tokens if t not in STOPWORDS and len(t) > 1]
@@ -31,15 +29,17 @@ class QARetriever:
         self._load_and_index()
 
     def _load_and_index(self) -> None:
-        with open(self.csv_path, mode="r", encoding="utf-8") as f:
+        with open(self.csv_path, mode="r", encoding="utf-8-sig", newline="") as f:
             reader = csv.DictReader(f)
             for row in reader:
-                q = (row.get("Question") or row.get("question") or "").strip()
-                a = (row.get("Answer") or row.get("answer") or "").strip()
+                clean = {
+                    (k or "").strip().lower(): (v or "").strip()
+                    for k, v in row.items()
+                }
+                q = clean.get("question", "")
+                a = clean.get("answer", "")
                 if q and a:
                     self.records.append({"question": q, "answer": a})
-
-        # index question + answer text so coding keywords in either match
         df: Counter = Counter()
         for rec in self.records:
             tokens = tokenize(rec["question"] + " " + rec["answer"])
