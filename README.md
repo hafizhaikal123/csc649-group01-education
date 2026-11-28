@@ -1,144 +1,186 @@
-# CS-Assist: Academic & Technical Chatbot for CS Undergraduates
+# CodeBuddy: Academic & Technical Coding Chatbot for CS Undergraduates
 
-> A domain-specific AI assistant built for university Computer Science students to provide instant guidance on core curriculum concepts, programming lab troubleshooting, and academic project workflows.
-
----
+> A domain-specific coding chatbot built for Computer Science undergraduates using a custom 30-pair Q&A dataset, TF-IDF context retrieval and a hybrid LLM backend combining the Google Gemini API with local Ollama (Qwen).
 
 ## 1. Team Members & Roles
 
-| Full Name | Student ID | GitHub Username | Assigned Role | Primary Repository Ownership |
-| :--- | :--- | :--- | :--- | :--- |
-| Muhammad Hafiz Haikal Bin Syariful Azri | 2024242938 | `hafizhaikal123` | **Project Leader** | `README.md`, `tests/`, `docs/`, Project Board |
-| Muhammad Faiz Ikmal Bin Omar | 2024806812 | `fzikml` | **Domain Specialist** | `data/` (Data folder, the prompts, test cases) |
-| Darman Hassim Bin Mastal | 2024223424 | `Darman-Hassim` | **Backend Developer** | `src/` (LLM integration, retrieval logic, prompts) |
-| Faiz Ikmal/Hafiz Haikal/Darman Hassim | - | - | **Frontend Developer** | `app/` (User interface, chat components, state) |
-
----
+| Full Name                                 | Student ID | GitHub Username  | Assigned Role          | Primary Repository Ownership                                  |
+| :---------------------------------------- | :--------- | :--------------- | :--------------------- | :------------------------------------------------------------ |
+| Muhammad Hafiz Haikal Bin Syariful Azri   | 2024242938 | `hafizhaikal123` | **Project Leader**     | `README.md`, `tests/`, `docs/`, Issues & Project Board        |
+| Muhammad Faiz Ikmal Bin Omar              | 2024806812 | `fzikml`         | **Domain Specialist**  | `data/` (custom CSV dataset, data notes, prompts, test cases) |
+| Darman Hassim Bin Mastal                  | 2024223424 | `Darman-Hassim`  | **Backend Developer**  | `src/` (TF-IDF retriever, Gemini API & Ollama integration)    |
+| Faiz Ikmal / Hafiz Haikal / Darman Hassim | -          | -                | **Frontend Developer** | `app/` (Flask server, web chat UI, provider switcher)         |
 
 ## 2. Domain & Custom Dataset
 
 ### 2.1 Domain Overview
-* **Target Audience:** University Computer Science undergraduates (Diploma / Degree levels).
-* **Focus Areas:**
-  1. **Core CS Fundamentals:** Data structures, algorithms, object-oriented programming (OOP), relational databases, and operating system basics.
-  2. **Academic & Lab Workflow:** Common compiler/environment setup errors, Git version control issues, assignment submission formatting rules.
-  3. **Curriculum & Project Guidelines:** FYP milestone expectations, software engineering methodology selection, code documentation standards.
+
+- **Target Audience:** University Computer Science undergraduates.
+- **Coding Scope:** Focused strictly on hands-on programming and technical CS topics across 6 core areas:
+  1. **Python** (lists vs tuples, comprehensions, dictionaries, generators, CSV I/O)
+  2. **Java & OOP** (String comparison, ArrayList, overloading vs overriding, abstract classes vs interfaces, `NullPointerException`)
+  3. **Data Structures & Algorithms** (binary search, stacks and queues, BFS vs DFS, memoization, hash table collisions)
+  4. **C & C++** (pointers, segmentation fault debugging with `gdb`, `malloc`/`free`, pass by reference)
+  5. **SQL & Databases** (`INNER JOIN` vs `LEFT JOIN`, `WHERE` vs `HAVING`, parameterized queries, key constraints)
+  6. **Web, APIs & Git** (Flask JSON endpoints, HTTP `GET` vs `POST`, JavaScript `async`/`await`, `git merge` vs `rebase`, resolving merge conflicts)
 
 ### 2.2 Dataset Description
-* **File Location:** `data/chatbot_dataset.csv`
-* **Format:** Standard 2-column CSV (`Question`, `Answer`) with 30+ vetted question-answer pairs.
-* **Source & Provenance:**
-  * Derived from public academic CS syllabus, standardized university CS curriculum handbooks, and accredited open-source technical education documentation.
-  * Verified to be free of personal identifiable information (PII), student identification records, private university exam material, or copyrighted content.
 
----
+- **File Location:** `data/chatbot_dataset.csv` (see `data/DATA_SOURCE.md` for provenance notes).
+- **Format:** Standard 2-column CSV (`Question`, `Answer`) containing 30 vetted coding question-and-answer pairs with runnable code examples.
+- **Data Rules Compliance:** Written and reviewed by the group specifically for CSC649. Verified to contain no personal identifiable information (PII), student records or copied copyrighted material.
 
 ## 3. System Architecture
 
-The chatbot combines domain-specific prompt engineering and custom knowledge retrieval (Context Injection) with an LLM inference API.
-
 ```mermaid
 flowchart LR
-    A[Student / User] -->|Prompt Query| B[Frontend UI: Streamlit]
-    B -->|User Question| C[Backend Engine: src/]
-    C -->|Query Matching| D[(Custom Dataset: data/chatbot_dataset.csv)]
-    D -->|Relevant Context Answer| C
-    C -->|Augmented Prompt + Context| E[LLM API: Google Gemini]
-    E -->|Generated Response| C
-    C -->|Filtered & Formatted Output| B
-    B -->|Render Message| A
+    A[CS Student / Browser] -->|POST /api/chat| B[Flask Web UI: app/]
+    B --> C[Hybrid Chatbot Engine: src/chatbot.py]
+    C -->|TF-IDF Cosine Match| D[(Custom Dataset: data/chatbot_dataset.csv)]
+    D -->|Top-3 Relevant Q&A Pairs| C
+    C -->|System Prompt + Context| E{LLM Router}
+    E -->|Primary / Cloud| F[Google Gemini API]
+    E -->|Fallback / Local| G[Ollama: qwen2.5-coder]
+    F --> C
+    G --> C
+    C -->|Answer + Matched References| B
+    B -->|Rendered Code & Citations| A
 ```
 
 ### 3.1 Pipeline Flow
-1. **Input:** Student enters a CS-related question through the UI.
-2. **Retrieval & Matching:** The backend searches `data/chatbot_dataset.csv` for the most relevant domain knowledge entry.
-3. **Context Injection:** The retrieved custom answer is injected into a structured system prompt template alongside the user's prompt.
-4. **LLM Inference:** The API processes the combined prompt and generates an accurate, hallucination-resistant explanation tailored to university students.
-5. **Output Display:** The response is returned and rendered dynamically in the chat interface.
 
----
+1. **Input:** A student submits a coding question (or clicks a quick prompt chip) in the Flask web interface and chooses a mode (`Auto`, `Gemini API` or `Ollama Local`).
+2. **Retrieval (`src/retriever.py`):** Computes TF-IDF vectors and cosine similarity across `data/chatbot_dataset.csv` (UTF-8 BOM safe) to fetch up to 3 matching Q&A pairs above the similarity threshold (`0.12`).
+3. **Prompt & Context Injection (`src/prompt_builder.py`):** Injects the retrieved reference pairs, dataset metadata and recent conversation history into a CS coding system prompt with out-of-domain guardrails.
+4. **Hybrid Inference (`src/chatbot.py`):** Routes the prompt to Google Gemini API (`src/gemini_client.py`) by default and automatically falls back to local Ollama (`src/ollama_client.py`) if Gemini is unavailable or offline.
+5. **Output Display (`app/`):** Renders formatted code blocks along with a collapsible list of matched dataset references and their similarity scores.
 
 ## 4. Model Details
 
-* **Model / Provider:** Google Gemini API (`gemini-1.5-flash` / `gemini-2.5`)
-* **Selection Justification:**
-  * Fast inference response times suitable for interactive chat applications.
-  * Robust instruction-following and context-injection handling.
-  * Accessible free tier with sufficient quota for academic project development and testing.
-* **Key Generation Parameters:**
-  * `temperature`: `0.3` (keeps answers deterministic, factual, and strictly aligned with CS academic standards)
-  * `top_p`: `0.95`
-  * `max_output_tokens`: `1024`
+- **Primary Model (Cloud):** Google Gemini API (`gemini-3.5-flash-lite`) via the official `google-genai` Python SDK.
+  - **Why chosen:** Fast responses, strong code explanation quality, zero local GPU requirement for teammates and a free developer tier suitable for student projects.
+- **Secondary / Fallback Model (Local):** Ollama running `qwen2.5-coder:7b` (or `qwen2.5-coder:3b` on lighter laptops) via `http://localhost:11434/api/chat`.
+  - **Why chosen:** Provides offline reliability and privacy during live demos if internet access drops or cloud API demand spikes.
+- **Key Parameters:**
+  - `temperature`: `0.3`
+  - `top_k`: `3`
+  - `similarity_threshold`: `0.12`
 
----
+## 5. Repository Structure
 
-## 5. How to Run
+```text
+.
+├── app/
+│   ├── server.py             # Flask routes (/, /api/chat, /api/health)
+│   ├── templates/index.html  # Chat UI with prompt chips & model switcher
+│   └── static/               # style.css and chat.js
+├── data/
+│   ├── chatbot_dataset.csv      # 30 custom CS coding Q&A pairs
+│   └── DATA_SOURCE.md        # Dataset origin and compliance note
+├── docs/
+│   └── architecture.md       # System flow diagram and presentation assets
+├── src/
+│   ├── config.py             # Environment variable loader
+│   ├── retriever.py          # TF-IDF cosine similarity retriever
+│   ├── prompt_builder.py     # CS system prompt and context injection
+│   ├── gemini_client.py      # Google Gemini API client with retry handling
+│   ├── ollama_client.py      # Local Ollama REST client
+│   └── chatbot.py            # Hybrid Gemini + Ollama router
+├── tests/
+│   ├── sample_questions.json # In-domain and out-of-domain test cases
+│   ├── test_retrieval.py     # Automated unittest suite
+│   └── test_live_ollama.py   # Live model evaluation script
+├── .env.example              # Environment variable template (no real keys)
+├── .gitignore                # Excludes .env, .venv/, __pycache__/ and models
+├── requirements.txt          # Python dependencies
+└── README.md
+```
+
+## 6. How to Run
 
 ### Prerequisites
-* Python 3.10 or higher
-* Git
-* Valid Google Gemini API Key
+
+- Python 3.10 or higher
+- A Google Gemini API key from Google AI Studio (for cloud mode)
+- Optional: Ollama installed locally with `ollama pull qwen2.5-coder:7b` (for local/fallback mode)
 
 ### Step 1: Clone the Repository
+
 ```bash
-git clone https://github.com/[your-org-or-username]/csc649-groupNN-cs-assist.git
-cd csc649-groupNN-cs-assist
+git clone https://github.com/hafizhaikal123/csc649-group01-education.git
+cd csc649-group01-education
 ```
 
-### Step 2: Create and Activate Virtual Environment
-```bash
-# Windows
-python -m venv venv
-venv\Scripts\activate
+### Step 2: Create a Virtual Environment and Install Dependencies
 
+```powershell
+# Windows (PowerShell)
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+```
+
+```bash
 # macOS / Linux
-python3 -m venv venv
-source venv/bin/activate
-```
-
-### Step 3: Install Dependencies
-```bash
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### Step 4: Configure Environment Variables
-Copy the example environment file and insert your API key:
-```bash
-cp .env.example .env
+### Step 3: Configure Environment Variables
+
+Copy `.env.example` to `.env`:
+
+```powershell
+Copy-Item .env.example .env
 ```
-Edit `.env`:
+
+Update `.env` with your settings:
+
 ```env
-GEMINI_API_KEY=your_actual_gemini_api_key_here
+LLM_PROVIDER=auto
+GEMINI_API_KEY=gemini_api_key
+GEMINI_MODEL=gemini-3.5-flash-lite
+OLLAMA_BASE_URL=http://localhost:11434
+OLLAMA_MODEL=qwen2.5-coder:7b
+DATASET_PATH=data/chatbot_dataset.csv
+TOP_K=3
+SIMILARITY_THRESHOLD=0.12
+TEMPERATURE=0.3
 ```
 
-### Step 5: Launch the Application
-```bash
-streamlit run app/main.py
+### Step 4: Start the Web App
+
+On Windows (using Waitress WSGI server):
+
+```powershell
+.\.venv\Scripts\python -m waitress --host=127.0.0.1 --port=8080 app.server:app
 ```
 
----
+Then open `http://127.0.0.1:8080` in your browser.
 
-## 6. Demonstration
+### Step 5: Run Automated Tests
 
-* **Video Walkthrough (2–4 minutes):** `[Insert YouTube / Google Drive Demo Link Here]`
-* **Demo Video File:** Located in `docs/demo_recording.mp4` (or embedded in presentation slides).
-* **UI Preview:**
+```powershell
+.\.venv\Scripts\python -m unittest tests/test_retrieval.py -v
+```
 
-*(Screenshots will be added in `docs/screenshots/`)*
+## 7. Demonstration
 
----
+- **Live Hosted Demo (Optional):** `[Insert PythonAnywhere URL if deployed]`
+- **Video Walkthrough (2–4 minutes):** `[Insert YouTube / Google Drive Demo Link Here]`
+- **Screenshots:** Stored in `docs/` and embedded in the final presentation slides.
 
-## 7. Limitations & Edge Cases
+## 8. Limitations
 
-1. **Knowledge Boundary:** The chatbot's factual accuracy is bounded by the custom CS dataset and general undergraduate CS curricula. It cannot answer questions regarding private department matters, individual marks, or proprietary exam papers.
-2. **Code Execution:** The bot provides static code examples and architectural explanations; it does not execute, compile, or run student code directly.
-3. **Potential Hallucinations:** When prompted with highly specialized, non-standard university-specific elective modules outside the dataset, the LLM may revert to general knowledge.
+- **Lexical Retrieval:** TF-IDF matches shared keywords, so heavily paraphrased questions using completely different terminology may score below the threshold and rely on the LLM's general CS knowledge.
+- **No Code Execution Sandbox:** The chatbot explains concepts and provides code snippets, but it does not compile or execute student code.
+- **API & Hardware Constraints:** Cloud Gemini requests are subject to free-tier rate limits and occasional `503` demand spikes, while local Ollama inference speed depends on the host laptop's RAM and CPU/GPU.
+- **Strict Coding Scope:** Non-coding topics and private university administrative queries (such as personal grades or exam papers) are intentionally out of scope.
 
----
+## 9. GenAI Use Declaration
 
-## 8. GenAI Collaboration Declaration
+This project follows **Tahap 3: Kolaborasi Hibrid (31–60%)** under the FSKM GenAI guidelines:
 
-This project complies with the **Tahap 3 — Kolaborasi Hibrid (31–60%)** guidelines of the FSKM GenAI policy:
-* **Tools Utilized:** GenAI tools were utilized for drafting initial prompt skeletons, syntax boilerplate, and brainstorming test scenarios.
-* **Human Ownership:** All architectural choices, custom dataset curations, repository management, unit test validations, and presentation materials were manually implemented, reviewed, and verified by the group members.
-* **FSKM Declaration Submission:** Completed at [https://kbg-pelajar-fskm.web.app](https://kbg-pelajar-fskm.web.app).
+- **How GenAI Was Used:** Assisted with drafting initial Q&A dataset entries, starter Flask/Python boilerplate, troubleshooting environment issues and refining documentation structure.
+- **Group Ownership:** All architecture decisions, hybrid Gemini + Ollama integration, dataset verification, unit testing, GitHub workflow (issues, branches, pull request reviews) and presentation deliverables were implemented, reviewed and tested by the group members.
+- **FSKM GenAI Declaration:** Completed at [https://kbg-pelajar-fskm.web.app](https://kbg-pelajar-fskm.web.app).
