@@ -9,8 +9,9 @@
 | Full Name | Student ID | GitHub Username | Assigned Role | Primary Repository Ownership |
 | :--- | :--- | :--- | :--- | :--- |
 | Muhammad Hafiz Haikal Bin Syariful Azri | 2024242938 | `hafizhaikal123` | **Project Leader** | `README.md`, `tests/`, `docs/`, Project Board |
+| Muhammad Faiz Ikmal Bin Omar | 2024806812 | `fzikml` | **Domain Specialist** | `data/` (Data folder, the prompts, test cases) |
 | Darman Hassim Bin Mastal | 2024223424 | `Darman-Hassim` | **Backend Developer** | `src/` (LLM integration, retrieval logic, prompts) |
-| Muhammad Faiz Ikmal Bin Omar | 2024806812 | `fzikml` | **Frontend Developer** | `app/` (User interface, chat components, state) |
+| Faiz Ikmal/Hafiz Haikal/Darman Hassim | - | - | **Frontend Developer** | `app/` (User interface, chat components, state) |
 
 ---
 
@@ -24,10 +25,10 @@
   3. **Curriculum & Project Guidelines:** FYP milestone expectations, software engineering methodology selection, code documentation standards.
 
 ### 2.2 Dataset Description
-* **File Location:** `data/cs_education_qa.csv`
+* **File Location:** `data/chatbot_dataset.csv`
 * **Format:** Standard 2-column CSV (`Question`, `Answer`) with 30+ vetted question-answer pairs.
 * **Source & Provenance:**
-  * Derived from public academic CS syllabi, standardized university CS curriculum handbooks, and accredited open-source technical education documentation.
+  * Derived from public academic CS syllabus, standardized university CS curriculum handbooks, and accredited open-source technical education documentation.
   * Verified to be free of personal identifiable information (PII), student identification records, private university exam material, or copyrighted content.
 
 ---
@@ -40,7 +41,7 @@ The chatbot combines domain-specific prompt engineering and custom knowledge ret
 flowchart LR
     A[Student / User] -->|Prompt Query| B[Frontend UI: Streamlit]
     B -->|User Question| C[Backend Engine: src/]
-    C -->|Query Matching| D[(Custom Dataset: data/cs_education_qa.csv)]
+    C -->|Query Matching| D[(Custom Dataset: data/chatbot_dataset.csv)]
     D -->|Relevant Context Answer| C
     C -->|Augmented Prompt + Context| E[LLM API: Google Gemini]
     E -->|Generated Response| C
@@ -50,7 +51,7 @@ flowchart LR
 
 ### 3.1 Pipeline Flow
 1. **Input:** Student enters a CS-related question through the UI.
-2. **Retrieval & Matching:** The backend searches `data/cs_education_qa.csv` for the most relevant domain knowledge entry.
+2. **Retrieval & Matching:** The backend searches `data/chatbot_dataset.csv` for the most relevant domain knowledge entry.
 3. **Context Injection:** The retrieved custom answer is injected into a structured system prompt template alongside the user's prompt.
 4. **LLM Inference:** The API processes the combined prompt and generates an accurate, hallucination-resistant explanation tailored to university students.
 5. **Output Display:** The response is returned and rendered dynamically in the chat interface.
