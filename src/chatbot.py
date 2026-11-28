@@ -36,8 +36,12 @@ class CodingChatbot:
             top_k=config.TOP_K,
             min_score=config.SIMILARITY_THRESHOLD,
         )
-        messages = build_messages(question, retrieved, history=history)
-
+        messages = build_messages(
+            question,
+            retrieved,
+            history=history,
+            total_pairs=len(self.retriever.records),
+        )
         if mode == "ollama":
             answer = self.ollama.chat(messages)
             return {"answer": answer, "sources": retrieved, "model": f"Ollama ({self.ollama.model})"}
