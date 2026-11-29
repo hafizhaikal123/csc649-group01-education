@@ -166,8 +166,7 @@ Then open `http://127.0.0.1:8080` in your browser.
 
 ## 7. Demonstration
 
-- **Live Hosted Demo (Optional):** `[Insert PythonAnywhere URL if deployed]`
-- **Video Walkthrough (2–4 minutes):** `[Insert YouTube / Google Drive Demo Link Here]`
+- **Video Walkthrough (2–4 minutes):** `https://drive.google.com/drive/folders/1HqeUlVsytOm3EMNSwfWlK9eO07IhFmzw?usp=sharing`
 - **Screenshots:** Stored in `docs/` and embedded in the final presentation slides.
 
 ## 8. Limitations
