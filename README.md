@@ -75,10 +75,14 @@ flowchart LR
 │   ├── templates/index.html  # Chat UI with prompt chips & model switcher
 │   └── static/               # style.css and chat.js
 ├── data/
-│   ├── chatbot_dataset.csv      # 30 custom CS coding Q&A pairs
+│   ├── chatbot_dataset.csv   # 30 custom CS coding Q&A pairs
 │   └── DATA_SOURCE.md        # Dataset origin and compliance note
 ├── docs/
-│   └── architecture.md       # System flow diagram and presentation assets
+│   └── KBG Declaration/
+│       ├── PEER EVALUATION - CSC649 - Group CodeBuddy.pdf
+│       ├── Perisytiharan_KBG_2024223424.pdf
+│       ├── Perisytiharan_KBG_2024242938.pdf
+│       └── Perisytiharan_KBG_2024806812.pdf
 ├── src/
 │   ├── config.py             # Environment variable loader
 │   ├── retriever.py          # TF-IDF cosine similarity retriever
