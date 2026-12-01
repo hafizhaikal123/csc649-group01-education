@@ -9,13 +9,12 @@ SYSTEM_PROMPT = (
 )
 
 
-def build_messages(user_query: str, retrieved_items: list[dict], history: list[dict] | None = None) -> list[dict]:
-    def build_messages(
+def build_messages(
     user_query: str,
     retrieved_items: list[dict],
     history: list[dict] | None = None,
     total_pairs: int = 30,
-    ) -> list[dict]:
+) -> list[dict]:
     system_text = (
         SYSTEM_PROMPT
         + f" You are connected to a custom course dataset of {total_pairs} coding Q&A pairs "
@@ -41,7 +40,7 @@ def build_messages(user_query: str, retrieved_items: list[dict], history: list[d
             )
         context_text = "\n\n".join(context_blocks)
         user_content = (
-            f"Use the following course dataset references if they help answer the student's question:\n\n"
+            "Use the following course dataset references if they help answer the student's question:\n\n"
             f"{context_text}\n\n"
             f"Student question: {user_query}"
         )
